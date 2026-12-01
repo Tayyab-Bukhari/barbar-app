@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Aapka Salon",
+    "slug": "barbar-app",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "barbarapp",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro"
+    },
+    "plugins": ["expo-router", "expo-splash-screen", "expo-font", "expo-secure-store"],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

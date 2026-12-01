@@ -1,0 +1,33 @@
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+ios/
+android/
+expo-env.d.ts
+
+# secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.p8
+*.p12
+*.key
+*.keystore
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# third-party design reference, kept locally
+*.pdf
+
+# this project uses npm (package-lock.json)
+yarn.lock
+pnpm-lock.yaml
+
+# local tooling
+.claude/settings.local.json
+*.log
+.DS_Store

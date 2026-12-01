@@ -1,0 +1,5 @@
+# Requires a development build. Set appId once ios.bundleIdentifier / android.package are chosen.
+appId: ${APP_ID}
+---
+- launchApp
+- assertVisible: 'Login karein'
