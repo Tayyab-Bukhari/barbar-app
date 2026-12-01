@@ -5,6 +5,8 @@ Salon app built with React Native (Expo SDK 58, TypeScript, Expo Router). One ap
 behaviour: `Salon_App_Blueprint_PWS_Coding.pdf` (kept locally, not committed; if it is missing, use
 the feature `CLAUDE.md` specs). Use npm, not yarn.
 
+Colours come from `docs/06-design-system.md` (Navy & Copper), not from the blueprint.
+
 Market: Pakistan (PKR, +92 mobiles, UTC+5, JazzCash and Easypaisa, Roman Urdu copy). Where the
 blueprint (written for India: rupee sign, UPI) differs, these docs win.
 

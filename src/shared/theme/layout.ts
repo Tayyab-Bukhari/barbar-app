@@ -17,6 +17,6 @@ export const sizes = {
 } as const;
 
 export const shadows = {
-  card: { boxShadow: '0px 2px 8px rgba(28, 21, 48, 0.06)' },
-  raised: { boxShadow: '0px 8px 20px rgba(112, 72, 232, 0.25)' },
+  card: { boxShadow: '0px 2px 8px rgba(16, 28, 46, 0.07)' },
+  raised: { boxShadow: '0px 8px 20px rgba(20, 38, 63, 0.25)' },
 } as const;

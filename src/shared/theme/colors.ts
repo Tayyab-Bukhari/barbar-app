@@ -1,60 +1,59 @@
-/** Raw colours sampled from the blueprint PDF. Screens use `colors`, never `palette`. */
+/** "Navy & Copper" palette (docs/06-design-system.md). Screens use `colors`, never `palette`. */
 const palette = {
-  purple700: '#5B3CC4',
-  purple500: '#7048E8',
-  purple300: '#B197FC',
-  purple200: '#D9CFF7',
-  purple100: '#F0EBFF',
-  pink500: '#E64980',
-  pink700: '#C2255C',
-  purple600: '#6741D9',
-  gray200: '#E4E0EC',
-  ink700: '#5A5270',
-  pink100: '#FFE3EE',
-  ink900: '#1C1530',
-  ink600: '#6B637F', // darkened from the blueprint's #7D7591 to pass WCAG AA
-  ink400: '#948BA8',
-  lilac100: '#ECE6F6',
-  lilac50: '#F7F5FB',
+  navy900: '#14263F',
+  navy700: '#1E3A5F',
+  navy500: '#2E5A87',
+  navy300: '#8FAECB',
+  navy200: '#C9D8E8',
+  navy100: '#E8EFF7',
+  copper500: '#B4622D',
+  copper100: '#F8E6DA',
+  ink900: '#101C2E',
+  stone700: '#55524B',
+  stone600: '#646058',
+  stone400: '#9A958B',
+  stone200: '#E6E2DA',
+  sand100: '#ECE6DC',
+  ivory50: '#F8F6F2',
   white: '#FFFFFF',
-  green500: '#12A150',
-  green700: '#0B7A3B',
-  green100: '#E3F6EA',
-  orange500: '#E8890C',
-  orange800: '#9A5800',
-  orange100: '#FFF1DF',
-  red500: '#D92D43',
-  red700: '#B42336',
-  red100: '#FDECEE',
-  yellow500: '#FFCC33',
-  yellow200: '#F3DF8C',
-  yellow100: '#FFF7D6',
-  yellow900: '#6B5200',
+  green500: '#2E8B57',
+  green700: '#1F6B40',
+  green100: '#E2F2E8',
+  orange500: '#D98E04',
+  orange800: '#8A5A00',
+  orange100: '#FDF0D5',
+  red500: '#C93B3B',
+  red700: '#A52A2A',
+  red100: '#FBE9E7',
+  gold500: '#F2C14E',
+  gold200: '#EBD69A',
+  gold100: '#FBF3DC',
+  gold900: '#6A4E0A',
 } as const;
 
 export const colors = {
-  primary: palette.purple500,
-  primaryPressed: palette.purple700,
-  primarySoft: palette.purple100,
-  primaryMuted: palette.purple200,
-  primaryLight: palette.purple300,
-  accent: palette.pink500,
-  accentSoft: palette.pink100,
+  primary: palette.navy700,
+  primaryPressed: palette.navy900,
+  primarySoft: palette.navy100,
+  primaryMuted: palette.navy200,
+  primaryLight: palette.navy300,
+  accent: palette.copper500,
+  accentSoft: palette.copper100,
 
-  background: palette.lilac50,
+  background: palette.ivory50,
   surface: palette.white,
   surfaceInverse: palette.ink900,
-  border: palette.lilac100,
+  border: palette.sand100,
 
   text: palette.ink900,
-  textMuted: palette.ink600,
+  textMuted: palette.stone600,
   /** Disabled and decorative text only: fails AA for body copy. */
-  textDisabled: palette.ink400,
+  textDisabled: palette.stone400,
   textOnPrimary: palette.white,
   textOnInverse: palette.white,
-  token: palette.yellow500,
-  disabled: palette.gray200,
-  textOnDisabled: palette.ink700,
+  token: palette.gold500,
+  disabled: palette.stone200,
+  textOnDisabled: palette.stone700,
 
   success: palette.green500,
   successText: palette.green700,
@@ -66,19 +65,19 @@ export const colors = {
   dangerText: palette.red700,
   dangerSoft: palette.red100,
 
-  noteBackground: palette.yellow100,
-  noteBorder: palette.yellow200,
-  noteText: palette.yellow900,
+  noteBackground: palette.gold100,
+  noteBorder: palette.gold200,
+  noteText: palette.gold900,
 } as const;
 
 /** Background colours for initial-letter avatars. */
-export const avatarColors = ['#9775FA', '#F783AC', '#4DABF7', '#FFA94D', '#38D9A9'] as const;
+export const avatarColors = ['#9DBBE0', '#E8AE87', '#9FCBBB', '#E9C77B', '#C6B5D8'] as const;
 
 export const gradients = {
-  /** Decoration only (logo): white text on the pink end is below AA. */
-  brand: [palette.purple500, palette.pink500],
+  /** Decoration only (logo): white text on the copper end is below AA. */
+  brand: [palette.navy700, palette.copper500],
   /** Buttons and hero cards. White text passes AA across the whole gradient. */
-  action: [palette.purple600, palette.pink700],
+  action: [palette.navy900, palette.navy500],
 } as const;
 
 export type ColorToken = keyof typeof colors;

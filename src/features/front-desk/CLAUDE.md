@@ -7,7 +7,7 @@ Reception sees every booking and walk-in for today in one place, with time and s
 ## Screen
 - Header "Aaj ki bookings", subtitle with date
 - Summary card: total customers, Booking count, Walk-in count
-- Stylist strip: name with Busy (pink) or Free (green)
+- Stylist strip: name with Busy (copper) or Free (green)
 - Timeline rows: time, customer, services · stylist, status pill "Ho gaya" / "Chal raha" / "Aane wala|wali"
 - Reception tabs: Aaj (active), Walk-in, Billing, More
 

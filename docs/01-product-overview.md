@@ -11,7 +11,7 @@ third-party material and is not included in this repository.
 | Rupee sign, +91, India time | Rs (PKR), +92, Pakistan time |
 | Hinglish copy | Roman Urdu |
 | No admin screens | Admin portal for team, services and salon settings |
-| Gradient button, white on light pink | Darker gradient, larger bold label |
+| Purple and pink theme | Navy and copper theme, larger bold button label |
 
 ## Problems
 1. **Waiting:** "bas 2 log aur" guesses make customers leave.
