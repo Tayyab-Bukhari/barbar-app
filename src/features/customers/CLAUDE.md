@@ -1,6 +1,6 @@
 # Feature: customers (Owner Customers tab)
 
-**Status:** built on mock data
+**Status:** built, uses the API
 
 No blueprint mockup. Reuses `CustomerBrowser` from customer-history.
 

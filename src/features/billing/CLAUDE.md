@@ -1,6 +1,6 @@
 # Feature: billing (screen 6/11, Billing)
 
-**Role:** Reception · **Blueprint:** page 9 · **Status:** built on mock data
+**Role:** Reception · **Blueprint:** page 9 · **Status:** built, uses the API
 
 One-tap bill. Cash or wallet, receipt sent to the customer on WhatsApp.
 
@@ -47,6 +47,7 @@ Shared entities come from `@/core`. Feature-specific:
 - Wallet payments are confirmed manually: reception enters the transaction ID (TID).
 - A TID cannot be reused; a booking cannot be paid twice.
 - No QR image: add the merchant's official QR when available.
+- If the owner has not saved a till ID for the chosen wallet, a notice says where to add it.
 - No correction or refund flow yet.
 
 Where these notes differ from the sections above, the notes and the code are correct.

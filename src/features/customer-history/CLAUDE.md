@@ -1,6 +1,6 @@
 # Feature: customer-history (screen 8/11, Customer History)
 
-**Role:** Staff · **Blueprint:** page 11 · **Status:** built on mock data
+**Role:** Staff · **Blueprint:** page 11 · **Status:** built, uses the API
 
 When the customer came, what was done, by whom, with notes, so "same as last time" is remembered.
 

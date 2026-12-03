@@ -1,6 +1,6 @@
 # Feature: reminders (screen 3/11, Reminder)
 
-**Role:** Customer · **Blueprint:** page 6 · **Status:** built on mock data
+**Role:** Customer · **Blueprint:** page 6 · **Status:** built, uses the API
 
 Remind the customer when a service is due again and let them rebook in one tap.
 

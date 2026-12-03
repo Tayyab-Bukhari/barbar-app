@@ -1,0 +1,183 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  customer
+  reception
+  staff
+  owner
+}
+
+enum BookingStatus {
+  upcoming
+  in_progress @map("in-progress")
+  done
+  cancelled
+  no_show     @map("no-show")
+}
+
+enum BookingSource {
+  booking
+  walk_in @map("walk-in")
+}
+
+enum PaymentMethod {
+  cash
+  jazzcash
+  easypaisa
+}
+
+model Salon {
+  id            String     @id @default(uuid())
+  name          String
+  openMinutes   Int
+  closeMinutes  Int
+  merchantTitle String     @default("")
+  jazzCashTill  String     @default("")
+  easypaisaTill String     @default("")
+  users         User[]
+  staff         Staff[]
+  customers     Customer[]
+  services      Service[]
+  bookings      Booking[]
+}
+
+model User {
+  id                 String         @id @default(uuid())
+  salonId            String
+  salon              Salon          @relation(fields: [salonId], references: [id])
+  name               String
+  role               Role
+  email              String?        @unique
+  phone              String?        @unique
+  passwordHash       String?
+  mustChangePassword Boolean        @default(false)
+  active             Boolean        @default(true)
+  failedLogins       Int            @default(0)
+  lockedUntil        DateTime?      @db.Timestamptz(3)
+  staff              Staff?
+  customer           Customer?
+  refreshTokens      RefreshToken[]
+  createdAt          DateTime       @default(now()) @db.Timestamptz(3)
+}
+
+model Staff {
+  id                String    @id @default(uuid())
+  salonId           String
+  salon             Salon     @relation(fields: [salonId], references: [id])
+  userId            String    @unique
+  user              User      @relation(fields: [userId], references: [id])
+  chair             Int
+  commissionPercent Int
+  bookings          Booking[]
+}
+
+model Customer {
+  id       String    @id @default(uuid())
+  salonId  String
+  salon    Salon     @relation(fields: [salonId], references: [id])
+  userId   String?   @unique
+  user     User?     @relation(fields: [userId], references: [id])
+  name     String
+  phone    String
+  note     String    @default("")
+  bookings Booking[]
+
+  @@unique([salonId, phone])
+}
+
+model Service {
+  id                String           @id @default(uuid())
+  salonId           String
+  salon             Salon            @relation(fields: [salonId], references: [id])
+  name              String
+  /// Integer paisa. Never a float.
+  price             Int
+  durationMinutes   Int
+  reminderAfterDays Int?
+  active            Boolean          @default(true)
+  bookings          BookingService[]
+
+  @@unique([salonId, name])
+}
+
+model Booking {
+  id         String           @id @default(uuid())
+  salonId    String
+  salon      Salon            @relation(fields: [salonId], references: [id])
+  customerId String
+  customer   Customer         @relation(fields: [customerId], references: [id])
+  staffId    String
+  staff      Staff            @relation(fields: [staffId], references: [id])
+  startsAt   DateTime         @db.Timestamptz(3)
+  endsAt     DateTime         @db.Timestamptz(3)
+  startedAt  DateTime?        @db.Timestamptz(3)
+  /// Salon calendar day (Pakistan time), used for daily tokens.
+  day        DateTime         @db.Date
+  token      Int
+  source     BookingSource
+  status     BookingStatus    @default(upcoming)
+  services   BookingService[]
+  bill       Bill?
+
+  @@unique([salonId, day, token])
+  @@index([staffId, startsAt])
+}
+
+model BookingService {
+  bookingId String
+  booking   Booking @relation(fields: [bookingId], references: [id])
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id])
+
+  @@id([bookingId, serviceId])
+}
+
+model Bill {
+  id                String        @id @default(uuid())
+  bookingId         String        @unique
+  booking           Booking       @relation(fields: [bookingId], references: [id])
+  total             Int
+  method            PaymentMethod
+  transactionId     String?
+  commissionPercent Int
+  paidAt            DateTime      @default(now()) @db.Timestamptz(3)
+  lines             BillLine[]
+
+  @@unique([method, transactionId])
+}
+
+/// Name and price are copied, so later rate changes never alter old bills.
+model BillLine {
+  id        String @id @default(uuid())
+  billId    String
+  bill      Bill   @relation(fields: [billId], references: [id])
+  serviceId String
+  name      String
+  price     Int
+}
+
+model OtpCode {
+  phone       String   @id
+  codeHash    String
+  expiresAt   DateTime @db.Timestamptz(3)
+  attempts    Int      @default(0)
+  requestedAt DateTime @default(now()) @db.Timestamptz(3)
+  /// Set when the code was requested through sign-up; the account is created on verification.
+  signUpName  String?
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  tokenHash String    @unique
+  expiresAt DateTime  @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+}

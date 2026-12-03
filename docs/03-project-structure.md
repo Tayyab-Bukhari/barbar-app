@@ -9,6 +9,7 @@ Barbar-app/
 ├── .vscode/            editor settings
 ├── assets/             images, fonts
 ├── docs/               documentation, decisions, templates
+├── server/             REST API (NestJS, PostgreSQL, Prisma); own package.json
 └── src/
     ├── app/            routes: (auth) customer reception staff owner admin
     ├── core/           entities, repository contracts, rules
@@ -29,7 +30,7 @@ Barbar-app/
 |-----------------|-----------|
 | A rule used by one feature | `features/x/domain/usecases` |
 | A rule or entity used by several, or enforced by the backend | `core/domain` |
-| A backend operation | contract in `core/domain/repositories.ts`, code in `shared/data` |
+| A backend operation | contract in `core/domain/repositories.ts`, endpoint in `server/`, call in `shared/data/api` |
 | A read hook | `shared/hooks/use-data.ts` |
 | A screen | `features/x/presentation/screens` + a route in `app` |
 | A component used by one feature | `features/x/presentation/components` |

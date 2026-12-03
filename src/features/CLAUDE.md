@@ -4,20 +4,20 @@ One folder per blueprint screen, plus screens the blueprint lacked. Read the fea
 
 | # | Screen | Role | Folder | Status |
 |---|--------|------|--------|--------|
-| 1 | Slot Booking | Customer | `booking` | built (mock) |
-| 2 | Live Queue | Customer | `queue` | built (mock) |
-| 3 | Reminder | Customer | `reminders` | built (mock) |
-| 4 | Aaj ki Bookings | Reception | `front-desk` | built (mock) |
-| 5 | Walk-in Entry | Reception | `walk-in` | built (mock) |
-| 6 | Billing | Reception | `billing` | built (mock) |
-| 7 | Aaj ke Customers | Staff | `staff-day` | built (mock) |
-| 8 | Customer History | Staff | `customer-history` | built (mock) |
-| 9 | Roz ki Kamai | Owner (Malik) | `earnings` | built (mock) |
-| 10 | Staff Commission | Owner (Malik) | `commission` | built (mock) |
-| 11 | Login | All roles | `auth` | built (mock) |
-| - | Profile, More, Settings | All | `profile` | built (mock) |
-| - | Customers | Owner | `customers` | built (mock) |
-| - | Admin portal | Owner | `admin` | built (mock) |
+| 1 | Slot Booking | Customer | `booking` | built |
+| 2 | Live Queue | Customer | `queue` | built |
+| 3 | Reminder | Customer | `reminders` | built |
+| 4 | Aaj ki Bookings | Reception | `front-desk` | built |
+| 5 | Walk-in Entry | Reception | `walk-in` | built |
+| 6 | Billing | Reception | `billing` | built |
+| 7 | Aaj ke Customers | Staff | `staff-day` | built |
+| 8 | Customer History | Staff | `customer-history` | built |
+| 9 | Roz ki Kamai | Owner (Malik) | `earnings` | built |
+| 10 | Staff Commission | Owner (Malik) | `commission` | built |
+| 11 | Login | All roles | `auth` | built |
+| - | Profile, More, Settings | All | `profile` | built |
+| - | Customers | Owner | `customers` | built |
+| - | Admin portal | Owner | `admin` | built |
 
 ## Shape of a feature
 ```
@@ -28,6 +28,6 @@ One folder per blueprint screen, plus screens the blueprint lacked. Read the fea
   __tests__/      tests
 ```
 Create only the folders you need. Data access goes through repositories (`@/shared/hooks`,
-`useRepositories`); contracts live in `core`, implementations in `shared/data`.
+`useRepositories`); contracts live in `core`, the HTTP implementation in `shared/data/api`, the endpoints in `server/`.
 - Inside a feature use relative imports. Across features use `@/features/<name>`.
 - Code used by two or more features moves to `core/` (rules, entities) or `shared/` (UI, helpers).

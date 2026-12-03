@@ -1,7 +1,7 @@
 # Workflow
 
 ```
-Spec -> Plan -> Domain + tests -> Data (mock) -> UI -> Verify -> Review -> PR -> Update context
+Spec -> Plan -> Domain + tests -> API + e2e tests -> UI -> Verify -> Review -> PR -> Update context
 ```
 
 1. **Spec:** read the feature `CLAUDE.md`; settle blocking questions.

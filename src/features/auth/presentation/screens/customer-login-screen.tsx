@@ -2,11 +2,10 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { parsePakistaniMobile } from '@/core';
-import { DEMO_OTP, env } from '@/shared/config';
 import { useRepositories } from '@/shared/di/repositories-context';
 import { useAction } from '@/shared/hooks';
 import { strings } from '@/shared/i18n';
-import { Button, ErrorText, NoteCard, TextField } from '@/shared/ui';
+import { Button, ErrorText, TextField } from '@/shared/ui';
 
 import { AuthLayout } from '../components/auth-layout';
 
@@ -44,9 +43,6 @@ export function CustomerLoginScreen() {
       <Button label={s.sendCode} onPress={submit} loading={action.pending} />
       <Button variant="secondary" label={s.noAccount} onPress={() => router.push('/signup')} />
       <Button variant="secondary" label={s.teamLink} onPress={() => router.push('/team-login')} />
-      {env.EXPO_PUBLIC_DATA_SOURCE === 'mock' && (
-        <NoteCard title={s.demo}>{s.demoCustomer(DEMO_OTP)}</NoteCard>
-      )}
     </AuthLayout>
   );
 }

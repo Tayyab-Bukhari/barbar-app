@@ -28,7 +28,7 @@ import { StaffDayScreen } from '@/features/staff-day';
 import { WalkInScreen } from '@/features/walk-in';
 import { strings } from '@/shared/i18n';
 
-import { repositoriesFor, type Who } from '../fixtures';
+import { repositoriesFor, signIn, type Who } from '../fixtures';
 import { renderScreen } from '../render';
 
 jest.mock('expo-router', () => ({
@@ -124,6 +124,22 @@ describe('key journeys', () => {
 
     const bills = await repositories.bills.listBetween('2026-03-10', '2026-03-10');
     expect(bills.at(-1)).toMatchObject({ method: 'easypaisa', transactionId: 'EP998877' });
+  });
+
+  it('billing says where to add a till ID that the owner has not saved', async () => {
+    const repositories = await repositoriesFor('owner');
+    const salon = await repositories.salon.getSalon();
+    await repositories.salon.saveSalon({ ...salon, merchantTitle: '', jazzCashTill: '' });
+    await repositories.auth.signOut();
+    await signIn(repositories, 'reception');
+    await renderScreen(<BillingScreen />, repositories);
+
+    await press(strings.payment.jazzcash);
+
+    expect(
+      await screen.findByText(strings.billing.noTill(strings.payment.jazzcash)),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText(strings.billing.till(strings.payment.jazzcash))).toBeNull();
   });
 
   it('reception adds a new walk-in', async () => {

@@ -1,6 +1,6 @@
 # Feature: walk-in (screen 5/11, Walk-in Entry)
 
-**Role:** Reception · **Blueprint:** page 8 · **Status:** built on mock data
+**Role:** Reception · **Blueprint:** page 8 · **Status:** built, uses the API
 
 A customer arrives without booking: enter the number, pick services, hand out a token in about 10 seconds.
 

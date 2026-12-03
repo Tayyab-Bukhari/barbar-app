@@ -3,18 +3,19 @@
 | Phase | Work | Status |
 |-------|------|--------|
 | 0 | Structure, tooling, theme, context | done |
-| 1 | UI kit, mock data, role navigation, login and sign-up | done |
-| 2 | Customer, reception, staff, owner screens | done (mock) |
-| 3 | Admin portal | done (mock) |
-| 4 | Backend, accounts, SMS, access rules | next |
-| 5 | WhatsApp automation, JazzCash and Easypaisa APIs | |
-| 6 | Icons, splash, device testing, Maestro journeys, pilot, store release | |
+| 1 | UI kit, navigation by role, login and sign-up | done |
+| 2 | Customer, reception, staff, owner screens and admin portal | done |
+| 3 | Backend: database, login, roles, every endpoint, end-to-end tests | done |
+| 4 | App connected to the API, dummy data removed | done |
+| 5 | Real SMS codes, invitation emails, WhatsApp automation, reminders | next |
+| 6 | JazzCash and Easypaisa API verification | |
+| 7 | Deployment, HTTPS, backups, icons, splash, device testing, pilot, store release | |
 
 ## Open questions
 | # | Question | Blocks |
 |---|----------|--------|
-| 1 | Backend: Supabase or other? | phase 4 |
-| 2 | Customers: store app, web link, or both? | release, web security |
+| 1 | Hosting provider for the API and database? | phase 7 |
+| 2 | Customers: store app, web link, or both? (web needs an HttpOnly cookie) | release, web security |
 | 3 | One salon or several branches? | data model |
 | 4 | Are JazzCash / Easypaisa merchant accounts approved, and is API access available? | phase 5 |
 | 5 | SMS and WhatsApp providers; who pays? | phases 4-5 |

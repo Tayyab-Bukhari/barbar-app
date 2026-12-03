@@ -10,8 +10,9 @@ Colours come from `docs/06-design-system.md` (Navy & Copper), not from the bluep
 Market: Pakistan (PKR, +92 mobiles, UTC+5, JazzCash and Easypaisa, Roman Urdu copy). Where the
 blueprint (written for India: rupee sign, UPI) differs, these docs win.
 
-**Status:** all screens and the admin portal work on an in-memory mock backend. There is no real
-backend, SMS, WhatsApp automation or payment API yet. See `docs/11-roadmap.md`.
+**Status:** all screens and the admin portal run against the real API in `server/` (NestJS +
+PostgreSQL). The app ships with **no dummy data**. Not done: real SMS, WhatsApp automation, wallet
+API verification, deployment. See `docs/11-roadmap.md`.
 
 ## Commands
 | Task | Command |
@@ -21,6 +22,8 @@ backend, SMS, WhatsApp automation or payment API yet. See `docs/11-roadmap.md`.
 | One test | `npm test -- money` |
 | E2E (needs a dev build) | `npm run test:e2e` |
 | Add a native-aware package | `npx expo install <pkg>` |
+| API (inside `server/`, Node 24) | see `server/CLAUDE.md` and `docs/12-api-setup.md` |
+| Run app + API | start `server/` first (`npm run start:dev`), then `npm start` |
 
 ## Architecture in short
 Feature-first Clean Architecture. Dependencies point inward: `presentation -> domain <- data`.
@@ -29,8 +32,10 @@ Feature-first Clean Architecture. Dependencies point inward: `presentation -> do
 src/app            routes only (thin)
 src/features/*     screens, hooks and feature rules
 src/core           entities, repository contracts, shared rules (pure TypeScript)
-src/shared         theme, UI kit, i18n, query hooks, data implementations
-src/di             composition root: picks the data implementation
+src/shared         theme, UI kit, i18n, query hooks, API client (shared/data/api)
+src/di             composition root: builds the API repositories
+src/test           test helpers and a fake backend (tests only, never imported by the app)
+server/            REST API (own package.json)
 ```
 ESLint enforces these boundaries. Never silence the rule; fix the dependency.
 
@@ -38,8 +43,8 @@ ESLint enforces these boundaries. Never silence the rule; fix the dependency.
 1. No hard-coded colours, font sizes, spacing or UI strings: use `@/shared/theme` and `@/shared/i18n`.
 2. Money is integer `Paisa`. Days and times are Pakistan time: use `core/domain/salon-time`.
 3. Writes return `Result`; screens handle loading, empty and error (`QueryState`, `useAction`).
-4. Roles and money are decided by the server (the mock enforces the same rules). Only customers
-   can sign up; team accounts come from the admin portal.
+4. Roles and money are decided by the server. Only customers can sign up; team accounts come from
+   the admin portal. Never add dummy data or demo credentials to the app.
 5. New business rules ship with tests. `npm run verify` passes.
 6. No secrets in the repo or in `EXPO_PUBLIC_*`.
 7. When a feature changes, update its `CLAUDE.md`.
@@ -58,7 +63,11 @@ ESLint enforces these boundaries. Never silence the rule; fix the dependency.
 | Data model and backend | `docs/09-data-model-and-backend.md` |
 | Security and privacy | `docs/10-security.md` |
 | Roadmap and open questions | `docs/11-roadmap.md` |
+| API and database | `docs/12-api-setup.md`, `docs/13-api-reference.md`, `server/CLAUDE.md` |
 | One screen's spec | `src/features/<name>/CLAUDE.md` |
+
+## Danger
+`server/` end-to-end tests wipe their database. Read `server/CLAUDE.md` before running or changing them.
 
 ## Claude tooling
 - Skills: `/new-feature`, `/build-screen`, `/verify-work`

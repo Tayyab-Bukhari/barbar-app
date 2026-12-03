@@ -13,5 +13,7 @@
 | 09 | [Data model and backend](09-data-model-and-backend.md) | What data, served how? |
 | 10 | [Security and privacy](10-security.md) | What must never go wrong? |
 | 11 | [Roadmap](11-roadmap.md) | What is next and undecided? |
+| 12 | [API and database setup](12-api-setup.md) | How do we build the backend? |
+| 12 | [API and database setup](12-api-setup.md) | How do we build the backend? |
 
 Decisions: [adr/](adr/). New feature spec: [templates/feature-spec.md](templates/feature-spec.md).

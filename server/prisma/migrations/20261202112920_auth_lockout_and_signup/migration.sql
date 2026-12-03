@@ -1,0 +1,7 @@
+-- AlterTable
+ALTER TABLE "OtpCode" ADD COLUMN     "requestedAt" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN     "signUpName" TEXT;
+
+-- AlterTable
+ALTER TABLE "User" ADD COLUMN     "failedLogins" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "lockedUntil" TIMESTAMPTZ(3);

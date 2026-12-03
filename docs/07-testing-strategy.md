@@ -3,7 +3,8 @@
 | Level | Scope | Tool | Share |
 |-------|-------|------|-------|
 | Unit | core, use cases, mappers | Jest | most |
-| Integration | repository + mock source, hooks | Jest, RNTL | some |
+| Integration | API client against a fake network; hooks | Jest, RNTL | some |
+| API end to end | every endpoint and rule against a real PostgreSQL | Vitest + supertest (`server/test`) | many |
 | Component | screens and UI kit | React Native Testing Library | some |
 | End to end | key journeys | Maestro | few |
 | Manual | salon pilot on real devices | checklist | before release |
@@ -23,10 +24,13 @@ month ends; role access.
 
 ## What exists
 - `src/core/__tests__`: money, phone, time, slot rules.
-- `src/shared/data/__tests__`: login, access control, booking, walk-in, payments.
+- `src/shared/data/api/__tests__`: HTTP client (token renewal, errors) and every repository call against a fake network.
 - `features/*/__tests__`: feature calculations.
-- `src/test/__tests__/screens.test.tsx`: every screen renders for its role, plus key journeys.
-- Not yet: Maestro journeys beyond the smoke flow, device testing, real backend tests.
+- `src/test/__tests__/screens.test.tsx`: every screen renders for its role, plus key journeys, on the fake backend.
+- `server/src/**/*.spec.ts`: unit tests. `server/test/*.e2e-spec.ts`: 58 end-to-end tests on a real
+  PostgreSQL covering login, lockout, token rotation, roles, team, services, slots, double booking
+  (including two simultaneous requests), tokens, queue, walk-ins, status rules, payments, privacy.
+- Not yet: Maestro journeys beyond the smoke flow, device testing, load tests.
 
 ## Testing agents (`.claude/agents`)
 | Agent | When | Edits code? |

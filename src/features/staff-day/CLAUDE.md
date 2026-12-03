@@ -1,6 +1,6 @@
 # Feature: staff-day (screen 7/11, Aaj ke Customers)
 
-**Role:** Staff · **Blueprint:** page 10 · **Status:** built on mock data
+**Role:** Staff · **Blueprint:** page 10 · **Status:** built, uses the API
 
 Each stylist sees their own list: who comes today, who is in the chair now, how much work is done.
 

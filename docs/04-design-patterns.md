@@ -4,7 +4,7 @@
 |---------|----------|-----------------|
 | Repository | hide where data comes from | `core/domain/repositories.ts` |
 | Pure rule / use case | testable business logic | `features/queue/domain/usecases/queue-position.ts` |
-| Dependency injection | swap mock and real backend | `shared/di`, `src/di` |
+| Dependency injection | screens never know the backend; tests swap in a fake | `shared/di`, `src/di` |
 | Result | explicit write failures | `core/result` |
 | Observer | refresh after changes | `shared/lib/sync-query-cache.ts` |
 | State transitions | booking status | `core/domain/rules/booking-status.ts` |
@@ -24,8 +24,13 @@ const action = useAction();                    // write state
 Calculations on the data go into a pure function in `domain/`, with a test.
 
 ## Adding a backend operation
-1. Add it to the contract in `core`. 2. Implement it in `shared/data/mock` with its role check.
-3. Test allowed and refused cases. 4. Add a read hook if needed.
+1. Add it to the contract in `core`.
+2. Build the endpoint in `server/` with its role check, a DTO and an end-to-end test; add it to
+   `docs/13-api-reference.md`.
+3. Add its zod schema in `src/shared/data/api/schemas.ts` and the call in the matching repository,
+   with a test in `src/shared/data/api/__tests__`.
+4. Add a read hook in `shared/hooks/use-data.ts` if screens need it.
+5. If screen tests need it, add it to the fake in `src/test/mock-backend`.
 
 ## Avoid
 - A screen importing `shared/data` or a backend SDK.

@@ -2,11 +2,10 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { isEmail } from '@/core';
-import { DEMO_PASSWORD, env } from '@/shared/config';
 import { useRepositories } from '@/shared/di/repositories-context';
 import { useAction } from '@/shared/hooks';
 import { strings } from '@/shared/i18n';
-import { Button, ErrorText, NoteCard, TextField } from '@/shared/ui';
+import { Button, ErrorText, TextField } from '@/shared/ui';
 
 import { AuthLayout } from '../components/auth-layout';
 
@@ -56,9 +55,6 @@ export function TeamLoginScreen() {
         disabled={!isEmail(email) || password.length === 0}
       />
       <Button variant="secondary" label={s.customerLink} onPress={() => router.replace('/login')} />
-      {env.EXPO_PUBLIC_DATA_SOURCE === 'mock' && (
-        <NoteCard title={s.demo}>{s.demoTeam(DEMO_PASSWORD)}</NoteCard>
-      )}
     </AuthLayout>
   );
 }

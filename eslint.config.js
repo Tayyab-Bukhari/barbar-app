@@ -31,7 +31,7 @@ const NO_FEATURES = {
 module.exports = defineConfig([
   expoConfig,
   prettier,
-  { ignores: ['coverage/**', 'dist/**', '.expo/**'] },
+  { ignores: ['coverage/**', 'dist/**', '.expo/**', 'server/**'] },
   { files: ['src/**/*.{ts,tsx}'], rules: restrict([DEEP_FEATURE]) },
   {
     files: ['src/core/**/*.{ts,tsx}'],

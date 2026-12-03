@@ -1,6 +1,6 @@
 # Feature: booking (screen 1/11, Slot Booking)
 
-**Role:** Customer · **Blueprint:** page 4 · **Status:** built on mock data
+**Role:** Customer · **Blueprint:** page 4 · **Status:** built, uses the API
 
 The customer picks service, stylist and time from home, so the slot is fixed before arriving.
 

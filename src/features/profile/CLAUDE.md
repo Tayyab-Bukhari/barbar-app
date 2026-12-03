@@ -1,6 +1,6 @@
 # Feature: profile (Profile, More and Settings tabs)
 
-**Status:** built on mock data
+**Status:** built, uses the API
 
 No blueprint mockup; designed from the app theme.
 

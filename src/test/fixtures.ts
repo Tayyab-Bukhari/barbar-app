@@ -1,6 +1,5 @@
 import { dayKey, parsePakistaniMobile, type Repositories, salonDateTime } from '@/core';
-import { DEMO_OTP, DEMO_PASSWORD } from '@/shared/config/demo';
-import { createMockRepositories } from '@/shared/data/mock';
+import { createMockRepositories, DEMO_OTP, DEMO_PASSWORD } from './mock-backend';
 
 /** 3:00 PM in Pakistan, well inside opening hours. */
 export const NOW = salonDateTime('2026-03-10', 15 * 60);

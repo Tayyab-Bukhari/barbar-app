@@ -26,6 +26,44 @@ describe('query cache', () => {
   });
 });
 
+describe('query cache after a reload', () => {
+  it('keeps what the screen shows when the same user makes the first change', async () => {
+    const repositories = await repositoriesFor();
+    const login = await signIn(repositories, 'owner');
+    if (!login.ok) throw new Error('login failed');
+    const client = new QueryClient({ defaultOptions: { queries: { gcTime: Infinity } } });
+    // The app has already loaded the session and a list, as it would after a reload.
+    client.setQueryData(['session'], login.value);
+    client.setQueryData(['team'], ['kept']);
+    const stop = syncQueryCache(repositories, client);
+
+    await repositories.team.setCommission('st-raza', 45);
+    await flush();
+
+    expect(client.getQueryData(['team'])).toEqual(['kept']);
+    stop();
+    client.clear();
+  });
+
+  it('still resets when a different user signs in', async () => {
+    const repositories = await repositoriesFor();
+    const first = await signIn(repositories, 'ahmed');
+    if (!first.ok) throw new Error('login failed');
+    const client = new QueryClient({ defaultOptions: { queries: { gcTime: Infinity } } });
+    client.setQueryData(['session'], first.value);
+    client.setQueryData(['team'], ['private']);
+    const stop = syncQueryCache(repositories, client);
+
+    await repositories.auth.signOut();
+    await signIn(repositories, 'owner');
+    await flush();
+
+    expect(client.getQueryData(['team'])).toBeUndefined();
+    stop();
+    client.clear();
+  });
+});
+
 describe('home route', () => {
   it('sends each account to its own area', async () => {
     const repositories = await repositoriesFor();

@@ -1,10 +1,9 @@
 import type { Repositories } from '@/core';
-import { createMockRepositories } from '@/shared/data/mock';
-import { secureSessionStorage } from '@/shared/data/secure-session-storage';
+import { env } from '@/shared/config';
+import { createApiRepositories } from '@/shared/data/api';
+import { secureTokenStorage } from '@/shared/data/secure-token-storage';
 
-export function createRepositories(source: 'mock' | 'supabase'): Repositories {
-  if (source !== 'mock') {
-    throw new Error(`Data source "${source}" is not implemented yet. Use "mock".`);
-  }
-  return createMockRepositories(undefined, secureSessionStorage);
+/** The app always talks to the real API. Tests use the fake in `src/test/mock-backend`. */
+export function createRepositories(): Repositories {
+  return createApiRepositories({ baseUrl: env.API_URL, storage: secureTokenStorage });
 }

@@ -1,37 +1,42 @@
 # Data model and backend
 
-Today: an in-memory **mock** (`src/shared/data/mock`) behind the contracts in
-`core/domain/repositories.ts`. Proposed production backend: Supabase (`adr/0003-backend.md`, not
-accepted yet).
+The backend is `server/` (NestJS, PostgreSQL, Prisma): `docs/12-api-setup.md` to run it,
+`docs/13-api-reference.md` for endpoints, `server/prisma/schema.prisma` for tables.
 
-Entities are defined in `core/domain/entities.ts`. Money is integer paisa. A visit is a paid bill.
-Add `salonId` to every table so more branches remain possible.
+## Entities
+| Table | Key fields |
+|-------|-----------|
+| Salon | name, opening and closing minutes, merchant title, JazzCash and Easypaisa till |
+| User | role, email or phone, password hash, active, must-change-password, lockout counters |
+| Staff | user, chair, commission percent |
+| Customer | salon, phone (unique per salon), name, note, optional user |
+| Service | name (unique per salon), price in paisa, duration, reminder days, active |
+| Booking | customer, stylist, start, end, day, daily token, source, status, services |
+| Bill, BillLine | total, wallet transaction ID, commission percent and prices copied at payment time |
+| OtpCode, RefreshToken | hashed codes and tokens |
 
-## The real backend must
-- Send and verify SMS codes; manage sessions; store one role per account.
-- Invite team members by email with a one-time link (the mock shows a temporary password instead);
-  use hashed passwords and random tokens.
-- Reserve slots and issue daily tokens atomically.
-- Compute bills, commission and earnings; reject reused transaction IDs.
-- Push queue and today-board changes.
-- Send scheduled WhatsApp reminders and queue alerts, with consent and opt-out.
-- Enforce every rule the mock enforces (its tests describe them).
+Shared types in the app: `src/core/domain/entities.ts`. Money is integer paisa. A visit is a paid bill.
+`salonId` is on every table so more branches are possible later (today one salon: the first row).
+
+## Rules the database enforces (not just the code)
+- No two active bookings overlap for one stylist (exclusion constraint).
+- One customer in the chair per stylist (partial unique index).
+- Daily tokens are unique; a booking can be paid once; a transaction ID is unique per wallet.
 
 ## Payments: JazzCash and Easypaisa
-**Version 1 (built):** the owner enters the merchant till IDs. The customer pays the till; reception
-confirms the money in the merchant app or SMS and records the transaction ID. Nothing is verified
-automatically, so check the TIDs against the merchant statement.
+**Built:** the owner stores the merchant till IDs. The customer pays the till; reception confirms the
+money in the merchant app or SMS and records the transaction ID. Nothing is verified automatically, so
+compare transaction IDs with the merchant statement.
 
-**Version 2:** integrate each provider's merchant API from the server (never the app), verify signed
-callbacks, and mark bills paid from them. This needs approved merchant accounts, sandbox credentials
-and the providers' current API documentation. Credentials never go in this repo or the app.
+**Next:** integrate each provider's merchant API from the server (never from the app), verify signed
+callbacks and mark bills paid from them. This needs approved merchant accounts, sandbox credentials and
+the providers' current API documentation. Credentials never go in this repository or the app.
 
-## Other integrations
+## Other integrations still needed
 | Need | Note |
 |------|------|
-| SMS codes | provider that delivers to Pakistani networks; check sender registration rules |
+| SMS codes | implement `OtpSender`; use a provider that delivers to Pakistani networks and check sender registration rules |
+| Invitation email | to replace the one-time temporary password |
 | WhatsApp | Business Platform with approved templates and per-message cost; until then the app opens WhatsApp with a prepared message |
-| Web hosting | for the admin portal; the host must serve `index.html` for all paths |
-
-## Seed data
-Fictional: stylists Raza, Sameer, Imran, Sana at 40%. Prices are placeholders for the owner to set.
+| Reminders | a scheduled job on the server |
+| Hosting | managed PostgreSQL with backups, HTTPS, secrets on the host |

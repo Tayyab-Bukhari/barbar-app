@@ -1,6 +1,6 @@
 # Feature: commission (screen 10/11, Staff Commission)
 
-**Role:** Owner (Malik) · **Blueprint:** page 13 · **Status:** built on mock data
+**Role:** Owner (Malik) · **Blueprint:** page 13 · **Status:** built, uses the API
 
 Each stylist's commission is calculated automatically, with no night-time register work.
 

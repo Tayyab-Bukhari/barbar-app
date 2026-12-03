@@ -131,6 +131,7 @@ function BillForm({
   const total = formatPKR(totalPrice(lines));
   const s = strings.billing;
   const wallet = method !== 'cash';
+  const till = (method === 'jazzcash' ? salon.jazzCashTill : salon.easypaisaTill).trim();
 
   return (
     <>
@@ -170,13 +171,17 @@ function BillForm({
       </Section>
       {wallet && (
         <>
-          <Card>
-            <ListRow
-              title={s.till(strings.payment[method])}
-              subtitle={s.scanHint(salon.merchantTitle)}
-              trailing={method === 'jazzcash' ? salon.jazzCashTill : salon.easypaisaTill}
-            />
-          </Card>
+          {till ? (
+            <Card>
+              <ListRow
+                title={s.till(strings.payment[method])}
+                subtitle={s.scanHint(salon.merchantTitle || salon.name)}
+                trailing={till}
+              />
+            </Card>
+          ) : (
+            <NoteCard>{s.noTill(strings.payment[method])}</NoteCard>
+          )}
           <TextField
             label={s.transactionId}
             placeholder={s.transactionHint}

@@ -1,6 +1,6 @@
 # Feature: front-desk (screen 4/11, Aaj ki Bookings)
 
-**Role:** Reception · **Blueprint:** page 7 · **Status:** built on mock data
+**Role:** Reception · **Blueprint:** page 7 · **Status:** built, uses the API
 
 Reception sees every booking and walk-in for today in one place, with time and stylist.
 

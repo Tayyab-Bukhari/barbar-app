@@ -1,6 +1,6 @@
 # Feature: earnings (screen 9/11, Roz ki Kamai)
 
-**Role:** Owner (Malik) · **Blueprint:** page 12 · **Status:** built on mock data
+**Role:** Owner (Malik) · **Blueprint:** page 12 · **Status:** built, uses the API
 
 The owner sees the whole day's accounts on one screen: earnings, customers, service split.
 

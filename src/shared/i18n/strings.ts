@@ -85,10 +85,6 @@ export const strings = {
     mismatch: 'Dono password ek jaise nahi',
     savePassword: 'Password save karein',
     footnote: 'Har kisi ko sirf apna kaam dikhega',
-    demo: 'Demo accounts',
-    demoCustomer: (otp: string) => `0300 1234567 (queue) ya 0311 1234567 (reminder), code ${otp}`,
-    demoTeam: (password: string) =>
-      `owner@ / reception@ / raza@aapkasalon.pk, password ${password}`,
   },
   home: {
     title: (name: string) => `Salam, ${name}`,
@@ -180,6 +176,8 @@ export const strings = {
     payment: 'Payment',
     till: (wallet: string) => `${wallet} merchant till`,
     scanHint: (title: string) => `Customer ${title} ke till pe payment kare`,
+    noTill: (wallet: string) =>
+      `${wallet} ka till ID abhi set nahi. Malik: Settings > Salon aur payment settings mein likhein.`,
     transactionId: 'Transaction ID (TID)',
     transactionHint: 'Merchant SMS ya app se TID likhein',
     verifyWarning: 'Paisa merchant account mein confirm karke hi save karein.',

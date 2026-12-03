@@ -27,7 +27,13 @@ GoogleService-Info.plist
 yarn.lock
 pnpm-lock.yaml
 
+# API generated client
+server/src/generated/
+
 # local tooling
 .claude/settings.local.json
 *.log
 .DS_Store
+
+# TypeScript build cache
+*.tsbuildinfo

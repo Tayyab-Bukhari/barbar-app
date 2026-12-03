@@ -1,6 +1,6 @@
 # Feature: auth (screen 11/11, Login)
 
-**Role:** All roles · **Blueprint:** page 14 · **Status:** built on mock data
+**Role:** All roles · **Blueprint:** page 14 · **Status:** built, uses the API
 
 Safe sign-in with mobile number and OTP. Each person sees only their own work.
 

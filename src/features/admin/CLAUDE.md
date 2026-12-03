@@ -1,6 +1,6 @@
 # Feature: admin (Admin portal)
 
-**Status:** built on mock data
+**Status:** built, uses the API
 
 No blueprint mockup. Owner only; web first, also works in the app (docs/adr/0004).
 

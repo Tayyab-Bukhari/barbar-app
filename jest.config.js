@@ -3,8 +3,9 @@ module.exports = {
   preset: 'jest-expo',
   // The first render of a screen suite is slow on a cold cache.
   testTimeout: 15000,
+  modulePathIgnorePatterns: ['<rootDir>/server/'],
   moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
-  testPathIgnorePatterns: ['/node_modules/', '/.maestro/'],
+  testPathIgnorePatterns: ['/node_modules/', '/.maestro/', '<rootDir>/server/'],
   collectCoverageFrom: [
     'src/core/**/*.{ts,tsx}',
     'src/shared/**/*.{ts,tsx}',

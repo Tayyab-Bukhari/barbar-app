@@ -1,6 +1,6 @@
 # Feature: queue (screen 2/11, Live Queue)
 
-**Role:** Customer · **Blueprint:** page 5 · **Status:** built on mock data
+**Role:** Customer · **Blueprint:** page 5 · **Status:** built, uses the API
 
 See from home how many people are ahead and how long it will take, ending the "bas 2 log aur" guess.
 
